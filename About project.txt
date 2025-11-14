@@ -1,0 +1,73 @@
+## 팀별 쇼핑몰 프로젝트 ##
+	- 회원, 카트, 주문은 별도의 변경사항이 없음.
+	- 상품을 변경. 도서(book) -> 상품을 변경
+	- 팀별로 각각의 프런트 프로젝트를 확인을 해서 가장 쇼핑몰 프로젝트로 적합한 것을 선택해서 작업
+	- 상품이 엔터티로 구성하기에 적합한지 잘 판단 해야 한다. (멤버 변수가 테이블의 필드로 생성되기에 적합한지를 판단) ★★★★★
+	
+## 이번주 까지 해야 할 일
+	- 쇼핑몰의 메인, 상세 구성(DB) +@ 회원 구성
+
+프로젝트 보류!
+
+
+
+
+
+
+
+### 진짜(REAL) 팀별 프로젝트 ###
+
+### 상품 엔터티
+Book -> Car
+
+제조회사, 제조년도, 차량 이름, 차량 구분(  경차, 소형, 준중형 세단, 준중형 해치백, 준중형 SUV, 중형 세단, 중형 SUV, 대형 세단, 대형 SUV, 준대형 세단, 준대형 SUV )
+id
+company
+year
+category - 
+name
+price
+해외공장
+private Long id;
+
+
+### 고객 엔터티
+Member -> Customer
+
+private Long id;
+
+private String name;
+
+private String birthday;
+
+private String gender;
+
+private phone phone;
+
+private String email;
+
+private String address;
+
+private String userId;
+
+private String regDate;
+
+private String grade;
+
+
+### 구매 엔터티
+
+거래방식 - 신용카드, 계좌이체, 현금
+구매경로 - 오프라인, 온라인
+
+id 
+Customer (이름, 생년월일, 성별, 휴대폰, 이메일, 주소, 아이디, 가입일, 고객등급)
+Car (차량 이름, 차량 구분, 거래 금액)
+차량 구매 목적
+구매 일자
+거래 금액
+거래 방식
+
+구매빈도
+구매경로
+

@@ -1,0 +1,52 @@
+### 스프링 시큐리티 ( Spring Security )
+	: 스프링 기반 웹 어플리케이션의 인증과 권한을 담당하는 프레임워크
+	- 인증된 사용자 또는 경로만 허용하고 사용을 허가하는 역할
+	
+	1. SecurityConfig class
+		: 스프링 시큐리티의 환경을 설정하기 위해서 직접 만든 클래스
+		- @Configuration		: 환경 설정 파일선언
+		- @EnableWebSecurity	: 스프링 시큐리티 기능을 사용
+		- @Bean					: 스프링에서 빈으로 등록하여 관리하는 클래스(혹은 메서드)
+		
+		1) SecurityFilterChain interface : 모든 요청 URL이 스프링 시큐리티 필터를 적용하여 관리하도록 하는 인터페이스
+	
+
+
+### 사용자의 권한
+	1. 일반 사용자 			: USER
+	2. DBA(DataBase Admin) 	: ADMIN
+
+	
+
+### 스프링 시큐리티
+	1. Principal(interface)
+		: Spring Security가 제공하는 현재 로그인한 사용자의 정보를 제공하는 객체
+	
+	2. @PreAuthorize("isAuthenticated()")
+		: 폼을 통해 글을 등록하는 메서드에서 사용자의 정보를 Principal 객체로 통해서 가져온다.
+		- 로그인을 하지 않고 글을 등록 했을 때에는,
+		로그인 사용자 정보를 확인 하여, 로그인 사용자 정보가 없으면, 
+		로그인 페이지로 강제로 이동하도록 할 수 있는 애너테이션
+	
+	3. @EnableMethodSecurity(prePostEnabled = true)
+		: 시큐리티 환경 설정 클래스 위에 적어줌
+		- @PreAuthorize 에너테이션이 잘 작동하도록 설정해주는 에너테이션
+	
+	4. html 파일에서 사용하는 thymeleaf spring security 객체
+		1) sec:authorize="isAnonymous()" 		: 로그인 하지 않았을때(권한이 있을 때)
+		2) sec:authorize="isAuthenticated()"	: 로그인 했을 때(권한을 부여 받았을 때)
+
+	
+	5. 스프링 시큐리티 기능
+		- 폼에서 th:action을 사용할 때에는, 데이터의 값을 입력 할 때 CSRF 기능을 자동으로 수행 한다.
+		# CSFR(Cross Site Request Forgery,  교차 사이트 요청 위조)
+			:사용자가 로그인된 상태의 웹사이트에서 악성코드를 보내도록 유도하는 웹 보안 공격
+	
+		
+		
+		
+		
+		
+		
+		
+		

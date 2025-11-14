@@ -1,0 +1,30 @@
+1. 고정 ip : 3.35.44.14
+
+2. ssh key 다운로드
+	- 다운로드 후 이름을 간단하게 변경 -> sbb.pem
+	
+3. 터미널 프로그램 : MobaXtem 다운, 설치
+	: 서버에 연결하여 프로그램을 실행 할 수 있도록 하는 프로그램
+
+4. 파일 업로드 프로그램 다운로드
+	- 프로젝트 파일을 업로드 할 수 있도록 하는 프로그램(ftp) ( FileZilla )
+
+5. 배포 파일 생성하여 업로드
+	- STS에서 생성하고  FileZilla를 통해 업로드.
+	
+	
+6. was mySQL 
+
+주소
+ls-e25b177cdaa6baf20e5c35e373da1ce2c34da99e.ctw4uqao8h9y.ap-northeast-2.rds.amazonaws.com
+ls-e25b177cdaa6baf20e5c35e373da1ce2c34da99e.ctw4uqao8h9y.ap-northeast-2.rds.amazonaws.com
+
+아이디 : dbmasteruser
+비번 : 12345678
+
+포트 번호 : 3360
+
+
+[aws회원탈퇴]
+1. 회원탈퇴
+2. 동작 확인

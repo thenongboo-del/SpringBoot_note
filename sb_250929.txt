@@ -1,0 +1,246 @@
+### jUnit에서 사용하는 '테스트용'메서드
+	1. assertEquals(기대값, 실제값) : 기대 값과 실제 값이 일치 할 땐 참이되고, 일치 하지 않을 때는 거짓이 된다.
+	2. assertTrue(객체)	: 실제 객체가 존재하면 참, 존재하지 않으면 거짓이 된다.
+	
+	
+### Model interface
+	: 스프링 부트에서 객체를 담아서 이동할 때 
+
+
+
+### Spring & Spring Boot 데이터 전달 구조
+	* 3단구조 (3Tier / 3Layer 구조)
+1. 요청 (Request)
+2. 컨트롤러 (@Controller) : 사용자의 요청을 받고(URL을 읽음), 서비스로 전달한다 / 다시 서비스에서 전달 받은 데이터를 View(html)로 전달하는 역할.
+3. 서비스 (@service) 
+	1) 컨트롤러에서 전달 받은 요청을 제파지토리로 전달한다. 
+	2) 다시 레파지토리에서 돌려 받은 데이터를 컨트롤러로 전달한다.
+	3) 자바의 코드로 처리하는 다양한 기능을을 처리한다.
+4. 레파지토리 (@Repasitory) :  서비스로부터 받은 요청을 DB로 전달하여 결과를 다시 서비스로 전달하는 역할
+5. RDBMS (Database)
+
+
+### src/main/java의 자바 파일
+1. entity
+	- Question(질문) : DB에 테이블로 매핑	-> @OneToMany
+	- Answer(답변) : DB에 테이블로 매핑		-> @ManyToOne
+	- 두 클래스의 관계 : 질문 1개에 N개의 답변이 생성 될 수 있도록 설계
+	
+2. Controller
+	- QuestionController
+	- AnswerController
+
+3. Service
+	- QuestionService
+	- AnswerService
+
+4. Repository
+	- QuestionRepository
+	- AnswerRepository
+
+
+	
+# 레파지토리의 JPA 우선 순위
+	- find 로 시작되는 쿼리 메서드 > QueryDSL(QDomain) > @Query
+	
+	
+# 컨트롤러에서 경로와 함께 사용하는 에노테이션	
+	1. @PathVariable : 경로에서 지정하는 값을 받을 때 사용
+		ex ) /question/detail/{id}
+		
+	2. @RequestParam : 태그에서 name으로 지정된 값을 받을 때 사용
+		ex ) <textarea name="content">		<- 이런 값을 받을 때 사용한다.
+
+	
+# Thymeleaf
+	: 프런트(html)에서 데이터를 받아서 처리하기 위한 템플릿 엔진
+	- Spring Boot에서 지원하고 권장하는 엔진.
+	
+# Model interface
+	: 주로 컨트롤러에서 사용하고, DB에서 가져온 객체(List)를 저장하여, 뷰(html)로 전달하는 역할
+	- 뷰(html) 파일에서 타임리프로 받아서 사용 할 수 있음.
+	1) addAttribute(객체명, 객체값)
+	
+	*. 템플릿 엔진의 종류
+		1) Thymeleaf
+		2) Mustache
+		3) Freemaker
+		...
+	
+	*. 백엔드 템플릿 엔진
+		- JSP
+
+
+## 타임 리프의 문법
+	1. 반복문
+		> th:each="question : ${questionList}"
+		${} : 모델로 저장한 값을 꺼내서 사용
+		-> 자바의 for in문과 비슷한 방식
+		
+	# each의 속성
+		> th:each="question, loop : ${questionList}"
+		- loop.index : 0번부터 1씩 증가하는 인덱스
+		- loop.count : 1번부터 1씩 증가하는 인덱스
+		- loop.size : 객체 리스트의 크기
+		- loop.first : 첫번째 값일 때 true를 반환
+		- loop.last : 마지막 값일 때 ture를 반환 
+		- loop.odd : 값이 홀수 번째 일 때 true를 반환
+		- loop.even : 값이 짝수 번째 일 때 true를 반환
+		- loop.current : 현재 사용하는 값
+	
+	2. 조건문
+		> th:if="${question != null} -> " : Question 객체가 null이 아닐 때 참이 된다.
+		- else 문은 존재하지 않는다.
+	
+	3. 텍스트 속성의 값을 출력
+		> th:text=${question.subject}
+
+	4. 타임 리프의 값을 표현하는 기호
+		1) ${} : 모델로 저장한 값
+		2) @{} : 이동할 URL(경로), a tag, form tag
+		3) # : 타임리프에서 제공하는 함수 사용
+			- 타임리프 함수
+				(1) #lists.size(객체리스트) : 객체의 갯수
+				(2) #temporals.format(날짜와시간(객체), 포멧형식)
+				(3) #fileds : object로 지정한 객체의 모든 필드
+					ex) #fileds.hasAnyErrors(), #files.allErrors()
+		4) * : object로 지정한 fields의 각각의 값을 th:field로 사용 할 때
+		5) ~ : layout 템플릿을 사용 할 때.
+
+# thymeleaf에서 지원하는 템플릿 상속하기
+	- 반복되는 구조의 html의 부분을 상속하여 사용함으로써 간결하게 html을 작성 할 수 있고, 관리도 용이하다.
+	- layout.html -> 모든 템플릿 파일이 상속해야 하는 템플릿
+	- <th:block layout:fragment="content"></th:block> -> 상속하는 파일이 직접 구현해야 하는 영역
+
+
+### src/main/resources
+	templates : html 파일 등을 저장한다.
+	static : css, js 파일 등을 저장
+	
+	
+	
+### 부트 스트랩 ( bootstrap )
+	- HTML/CSS, javascript를 사용하여 일정한 형식(form)을 만들어서 제공하는 프레임워크
+	- css와 관련된 모든 내용을 class를 만들어서 사용한다
+
+	1. 부트스트랩의 CSS-Style 사용
+		: 각 태그에 clss="" 안에 속성을 적어서 적용한다.
+		1) margin / padding
+			(1) m : margin
+			(2) p : padding
+			(3) r : right
+			(4) l : left
+			(5) t : top
+			(6) b : bottom
+			(7) x : left + right
+			(8) y : top + bottom
+			ex) my, py
+			
+		2) 크기
+			(1) + : 양수. 보통은 생략한다
+			(2) n : 음수 (negative)
+			- 양수
+			1 : + 0.25rem(4px)
+			2 : + 0.5rem(8px)
+			3 : + 1rem (16px)
+			4 : + 1.5rem (24px)
+			5 : + 3rem (48px)
+
+			- 음수
+			n1 : - 0.25rem(-4px)
+			n2 : - 0.5rem(-8px)
+			n3 : - 1rem (-16px)
+			n4 : - 1.5rem (-24px)
+			n5 : - 3rem (-48px)
+			
+		3) 색상
+			1) primary		: blue
+			2) secondary	: gray
+			3) dark			: dark gray (almost black)
+			4) light		: light gray
+			5) warning		: Orange
+			6) danger		: red
+			7) info			: cyan
+			8 )success		: dark green
+
+
+		4) 기타
+			- border : 테두리, 경계선
+			- d : display
+			- bg : background
+			- d-line : display inline
+			- card, card-body, card-text : card 컴포넌트 (일정한 형식이 반복되는 구조)
+			- badge : 뱃지 모양
+			- form-control: form 컴포넌트
+			- btn : 버튼
+			- d-flex : display flex (플렉스 레이아웃)
+			- justify-content-end : flex 레이아웃 일 때 오른쪽 정렬
+			- justify-content-start : flex 레이아웃 일 때 왼쪽 정렬
+
+	
+
+	
+### 스프링 부트에서 폼의 입력 데이터에 대한 유효성 검사
+	1. @Valid (validation) : HTML 폼에서 입력한 데이터의 유효성을 검사하기 위한 에너테이션
+
+	2. BindingResult (interface)
+		: @Valid 에너테이션을 사용하여 입력 데이터를 검증 했을 때, 오류가 있는지를 확인하는 인터페이스
+		- @Valid 에너테이션을 사용한 매개변수 바로 다음의 매개변수로 등록하여 사용한다
+
+	3.  @Valid와 함께 사용하는 타임리프의 기능
+		- th:object="${questionForm}" 					: @Valid에서 사용하는 객체의 정보
+		- #fields 										: th:object로 지정한 객체의 모든 필드
+			ex) th:if="${#fields.hasAnyErrors()}" 		: "@Valid에서 사용하는 객체의 정보에서 에러가 발생 했다면" 이라는 뜻
+			ex) th:each="err : ${#fields.allErrors()}" 	: "@Valid에서 발생한 모든 에러에 대한 반복문"
+		- th:field="*{subject}" 						: #fields로 받은 객체의 맴버 변수 값
+
+	4. 폼에서 필요한 유효성 검사의 종류
+		1) 입력 데이터가 null 또는 공백인지 확인
+		2) 날짜 또는 이베일을 형식에 맞게 입력했는지의 확인
+		3) 입력 데이터가 제한 길이를 초과했는지, 미만인지의 확인
+		4) 입력데이터가 문자인지, 숫자인지 확인
+		5) 회원 가입시에 아이디가 중복되는지의 확인
+		6) 로그인 인증시에 아이디와 패스워드가 유효한지 확인
+		
+	5. 유효성 검사 클래스에 사용하는 에너테이션의 종류와 기본 메세지
+		@AssertFalse : 값이 거짓 인지를 검사 / default msg : false여야 합니다
+		@AssertTrue : 값이 참인지를 검사 / default msg : true여야 합니다
+		@DecimalMax : 값이 가질 수 있는 최대 실수 값을 검사 / default msg : 다음 값 이하여야 합니다.
+		@DecimalMin : 값이 가질 수 있는 최소 실수 값을 검사 / default msg : 다음 값 이상이어야 합니다
+		@Digits : 가질 수 있는 값의 범위 검사, integer(정수 자릿수), fraction(실수 자릿수) 속성을 사용 / default msg : 숫자 값이 한계를 초과 합니다.
+		@Email : 이메일 형식인지를 검사한다, 빈 문자열을 허용한다. / default msg : 올바른 형식의 이메일 주소여야 합니다.
+		
+		@Future : 값이 날짜일 때 미래의 값인지를 검사 / default msg : 미래 날짜여야 합니다.
+		@FutureOrPresent : 값이 날짜 일 때 과거 또는 현재 이후의 날짜인지를 검사한다. / default msg : 현재 또는 미래 날짜여야 합니다.
+		@Past : 값이 날짜일 때, 과거의 날짜인지를 검사한다  / default msg : 과거 날짜여야 합니다.
+		@PastOrPresent : 값이 날짜일 때 과거 또는 현재 이후의 날짜인지를 검사 / default msg : 과거 또는 현재 날짜여 합니다.
+		
+		@Max : 값이 숫자 일 때 최대 값을 검사한다. value 속성을 사용. / default msg : {value} 이하여야 합니다.
+		@Min : 값이 숫자일 때 최소값을 검사, value 속성을 사용. / default msg : {value} 이상이어야 합니다
+		@Negative : 값이 숫자일 때 음수 인지를 검사 / default msg : 0 미만이어야 합니다.
+		@NegativeOrZero : 값이 숫자일 때 음수 또는 0인지를 검사한다. / default msg : 0 이하여야 합니다.
+		@Positive : 값이 숫자 일 때 양수인지를 검사한다. / default msg : 0보다 커야 합니다.
+		@PositiveOrZero : 값이 숫자 일 때 양수 또는 0인지를 검사한다 / default msg : 0 이상이어야 합니다.
+		
+		@Null : 값이 null인지를 검사한다. / default msg : 널이어야 합니다.
+		@NotNull : 값이 널이 아닌지를 검사한다. 빈 문자열("")과 공백을 허용한다. / default msg : 널이어서는 안됩니다.
+		@NotEmpty : 값이 널, 빈 문자열("")이 아닌지를 검사한다 / 공백(" ")과 탭(tab)을 모두 허옹한다. / default msg : 비어 있을 수 없습니다.
+		@NotBlank : 값이 널, 빈 문자열, 공백(" "), 탭(tab)을 모두 허용하지 않는다 / default msg : 공백 일 수 없습니다.
+		@Size : 숫자 값의 최소값, 최대값을 포함한 범위를 검사한다. 속성은 max, min을 사용한다 / default msg : 크기가 {min}에서 {max} 사이어야 합니다.
+		@Length : 문자열의 최소 길이, 최대 길이를 검사, 속성은 max, min을 사용한다 / default msg : 길이가 {min}에서 {max}사이어야 합니다
+		@Pattern : 값이 정규 표현식에 맞는지를 검사한다. 속성은 regexp를 사용한다. / default msg : {regexp}와 일치해야 합니다.
+			ex) email / phone(mobile) / id / password 에 정규식을 걸어서 사용하면 유용하다.
+		
+
+
+
+
+##### 페이징 (paging)
+	: 게시판의 글을 정해진 수만큼 보여주고, 다른 글들은 아래쪽에 페이지로 처리하여 이동 할 수 있도록 만들어 주는 기능.
+	-> 게시판, 공지사항, 쇼핑몰 후기, 쇼핑몰 상품 나열 ...
+		
+		
+		
+		
+		
+		

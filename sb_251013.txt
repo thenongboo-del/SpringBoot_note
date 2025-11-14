@@ -1,0 +1,48 @@
+북 쇼핑몰 프로젝트 
+	- 도서 ID, 도서 제목, 도서 가격, 저자, 설명, 출판사, 분류(전문서, 교육서, 교양도서), 재고 수, 출판일, 도서분류(신규/중고/전자)
+	
+	
+### html - controller Mapping 방법	
+	
+1. @RequestMapping(value="경로", method="RequestMethod.GET / RequestMethod.POST")
+
+	
+2. 2개의 메서드 처리 방법에 대한 어노테이션을 따로 정의 한다.
+	- @GetMapping(value="경로")
+	- @PostMapping(value="경로")
+
+
+### Model과 ModelAndView
+1. Model
+	: 컨트롤러에서 객체를 저장하여 viewfile(html)로 전달한다
+	- addAttribute(객체이름, 객체값)
+	> 보편적으로 많이 사용하는 방식이다.
+	
+	
+2. ModelAndView
+	: 컨트롤러에서 객체와 이동할 뷰 파일명을 모두 저장하는 역할
+	- addObject(객체이름, 객체값) : 객체를 저장하는 메서드
+	- setViewName(뷰이름) : 이동 할 뷰 이름을 저장하는 메서드
+
+### href와 th:href의 차이
+	- a 태그, form의 action 속성에서,
+	1. href="기본경로를 포함한 전체 경로" 를 써주어야 함
+	ex) href="/BookMarket/books" : 기본경로인 /BookMarket을 생략 할 수가 없다.
+	
+	2.th:href="@{/books}" 
+	ex) href="/books" : 기본 경로인 /BookMarket을 생략 해야 한다.
+
+
+< 도서 등록에 사용 될 도서 객체 >
+ISBN1239
+개발자를 위한 생성형 AI 활용 가이드
+핫토리 유우키
+28000원
+출판사-정보
+2025/09/17
+재고 : 100
+교양도서
+전자
+생성형 AI 시대, 개발자의 역할은 빠르게 진화하고 있습니다. 이 책은 다양한 생성형 AI도구를 실무에 효과적으로 적용하는 방법을 제시하는 개발자 맞춤형 활용서입니다.
+
+
